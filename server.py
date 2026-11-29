@@ -1,4 +1,4 @@
-"""Local dashboard server with read-only access to Obsidian goal lists."""
+"""Local server for the Renovo dashboard."""
 import argparse
 import json
 import re
@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_VAULT = ROOT.parent / 'compaulo-codex'
+DEFAULT_VAULT = ROOT.parent / 'codex'
 
 
 def read_goals(vault):
@@ -90,7 +90,7 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, default=8000)
     args = parser.parse_args()
     server = ThreadingHTTPServer(('127.0.0.1', args.port), partial(Handler, vault=args.vault.expanduser().resolve()))
-    print(f'Dashboard: http://127.0.0.1:{args.port} (Obsidian refreshes every 5 seconds)', flush=True)
+    print(f'Dashboard: http://127.0.0.1:{args.port}', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

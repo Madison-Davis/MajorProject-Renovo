@@ -49,35 +49,101 @@
               <div class="date-card"><span class="date-sun">◒</span><div><strong id="date-day"></strong><span id="date-full"></span></div></div>
             </div>
 
-            <div class="view-grid">
-              <article class="panel focus-card">
-                <div class="panel-heading"><div><div class="eyebrow">A MOMENT TO CHECK IN</div><h2>Today, at a glance</h2></div><span class="panel-glyph">✳</span></div>
-                <div class="focus-quote">“Small, consistent steps<br />make a life feel like your own.”</div>
-                <div class="focus-footer"><span><i class="status-dot"></i> ONE DAY AT A TIME</span><span id="weekday-label"></span></div>
-              </article>
-              <article class="panel links-card">
-                <div class="eyebrow">YOUR CORNER OF THE INTERNET</div><h2>Elsewhere<span class="title-period">.</span></h2>
-                <a class="link-row" href="https://compaulo.com/" target="_blank" rel="noreferrer"><span class="link-monogram">C</span><span><strong>Compaulo</strong><small>Portfolio &amp; personal work</small></span><span class="external-arrow">↗</span></a>
-                <a class="link-row" href="https://madison-davis.github.io/MajorProject-Novum/" target="_blank" rel="noreferrer"><span class="link-monogram">N</span><span><strong>Novum</strong><small>A project in discovery</small></span><span class="external-arrow">↗</span></a>
-                <a class="link-row" href="./" aria-label="Renovo"><span class="link-monogram">V</span><span><strong>Renovo</strong><small>This personal dashboard</small></span><span class="external-arrow">↗</span></a>
-              </article>
-            </div>
+            <article class="panel daily-verse-card">
+              <div class="panel-heading"><div><div class="eyebrow">A MOMENT TO CHECK IN</div><h2>Today, at a glance</h2></div><span class="panel-glyph">✳</span></div>
+              <blockquote class="verse-copy" id="daily-verse"></blockquote>
+              <div class="verse-footer"><span><i class="status-dot"></i> DAILY SCRIPTURE</span><cite id="daily-verse-reference"></cite><span id="weekday-label"></span></div>
+            </article>
 
-            <div class="section-heading"><div><div class="eyebrow">A FEW THINGS IN MOTION</div><h2>Life, lately</h2></div><span class="quiet-label">YOUR NOTES, GOALS &amp; PLANS</span></div>
-            <div class="life-grid">
-              <article class="panel note-card">
-                <div class="card-topline"><span class="eyebrow">FROM YOUR OBSIDIAN VAULT</span><span class="note-icon">▤</span></div>
-                <h3>Your goals, from Obsidian</h3>
-                <p id="obsidian-summary">Start the local dashboard server to load your goals from Obsidian.</p>
-                <div class="tag-row"><span class="tag" id="obsidian-status" role="status">NOT CONNECTED</span></div>
-                <a class="text-link" href="obsidian://open?vault=compaulo-codex&amp;file=Personal%2FPersonal%20-%20Goals" title="Open the goals note in Obsidian">OPEN GOALS NOTE <span>↗</span></a>
+            <div class="section-heading project-section-heading"><div><div class="eyebrow">YOUR PROJECTS</div><h2>Build, publish, repeat.</h2></div><span class="quiet-label">SITES, SOURCES &amp; UPDATE NOTES</span></div>
+            <div class="project-grid">
+              <article class="panel project-card" id="project-compaulo">
+                <div class="project-card-heading"><div><div class="eyebrow">PORTFOLIO &amp; KNOWLEDGE BASE</div><h3>Compaulo</h3></div><span class="link-monogram">C</span></div>
+                <div class="project-actions">
+                  <a class="button-quiet" href="https://compaulo.com/" target="_blank" rel="noopener noreferrer">OPEN SITE <span>↗</span></a>
+                  <a class="button-quiet" href="https://github.com/Madison-Davis/MajorProject-Compaulo" target="_blank" rel="noopener noreferrer">GITHUB <span>↗</span></a>
+                  <a class="button-quiet" href="https://console.firebase.google.com/project/compaulo/overview" target="_blank" rel="noopener noreferrer">FIREBASE <span>↗</span></a>
+                </div>
+                <div class="project-update">
+                  <h4>How updates get published</h4>
+                  <ol>
+                    <li>Update content in the iCloud Obsidian <code>codex</code> vault.
+                      <ul><li>Compaulo picks up notes with the <code>compaulo-codex: true</code> property.</li></ul>
+                    </li>
+                    <li>Obsidian's iCloud path <code>~/Library/Mobile Documents/iCloud~md~obsidian/Documents/codex</code> is symlinked to the Git checkout at <code>~/Desktop/Professional/Projects/codex</code>. Commit and push from the Professional checkout to <code>Madison-Davis/MajorProject-Codex</code> on <code>main</code>.</li>
+                    <li>This triggers the Compaulo build and deployment.</li>
+                  </ol>
+                </div>
+                <div class="project-secrets">
+                  <h4>Secrets &amp; variables</h4>
+                  <ul>
+                    <li><code>CODEX_TOKEN</code> — Create a GitHub personal access token with read access to the private <code>MajorProject-Codex</code> repository, then add it under the Compaulo repository's Settings → Secrets and variables → Actions.</li>
+                    <li><code>FIREBASE_SERVICE_ACCOUNT_COMPAULO</code> — Generate a service-account key in Firebase Console → project settings → Service accounts for <code>compaulo</code>, then add it as a Compaulo Actions secret. The workflow uses it to deploy Hosting.</li>
+                  </ul>
+                  <p class="project-note">No custom Actions variables are referenced. Actions provides <code>GITHUB_TOKEN</code> automatically; you do not need to create it as a secret.</p>
+                </div>
               </article>
-              <article class="panel goals-card">
-                <div class="goals-head"><div><div class="eyebrow" id="obsidian-year">YOUR INTENTIONS</div><h3>Progress worth noticing</h3></div><span class="goal-count" id="obsidian-count">— <small>done</small></span></div>
-                <div class="goal-list" id="obsidian-goals"><p>Waiting for your Obsidian goals.</p></div>
-                <div class="goals-foot"><span>From Personal — Goals.md</span><a href="obsidian://open?vault=compaulo-codex&amp;file=Personal%2FPersonal%20-%20Goals" aria-label="Open goals in Obsidian">↗</a></div>
+              <article class="panel project-card" id="project-novum">
+                <div class="project-card-heading"><div><div class="eyebrow">ATLAS &amp; STORYTELLING</div><h3>Novum</h3></div><span class="link-monogram">N</span></div>
+                <div class="project-actions">
+                  <a class="button-quiet" href="https://novvum.web.app/" target="_blank" rel="noopener noreferrer">OPEN SITE <span>↗</span></a>
+                  <a class="button-quiet" href="https://github.com/Madison-Davis/MajorProject-Novum" target="_blank" rel="noopener noreferrer">GITHUB <span>↗</span></a>
+                  <a class="button-quiet" href="https://console.firebase.google.com/project/novvum/overview" target="_blank" rel="noopener noreferrer">FIREBASE <span>↗</span></a>
+                </div>
+                <div class="project-update">
+                  <h4>How updates get published</h4>
+                  <ol>
+                    <li>Update content in the iCloud Obsidian <code>codex</code> vault.
+                      <ul><li>Novum builds from <code>Personal/Personal - Christian/Christian - Novum/</code>.</li></ul>
+                    </li>
+                    <li>Obsidian's iCloud path <code>~/Library/Mobile Documents/iCloud~md~obsidian/Documents/codex</code> is symlinked to the Git checkout at <code>~/Desktop/Professional/Projects/codex</code>. Commit and push from the Professional checkout to <code>Madison-Davis/MajorProject-Codex</code> on <code>main</code>.</li>
+                    <li>This triggers the Novum build.</li>
+                  </ol>
+                </div>
+                <div class="project-secrets">
+                  <h4>Secrets &amp; variables</h4>
+                  <ul>
+                    <li><code>CODEX_TOKEN</code> — Create a GitHub personal access token with read access to the private <code>MajorProject-Codex</code> repository, then add it under the Novum repository's Settings → Secrets and variables → Actions.</li>
+                    <li><code>FIREBASE_SERVICE_ACCOUNT_NOVVUM</code> — Generate a service-account key in Firebase Console → project settings → Service accounts for <code>novvum</code>, then add it as a Novum Actions secret. The workflow uses it to deploy Hosting.</li>
+                  </ul>
+                  <p class="project-note">No custom Actions variables are referenced. Actions provides <code>GITHUB_TOKEN</code> automatically; you do not need to create it as a secret.</p>
+                </div>
               </article>
             </div>
+            <div class="codex-connectors" aria-hidden="true">
+              <svg viewBox="0 0 1000 64" preserveAspectRatio="none">
+                <defs>
+                  <marker id="codex-arrowhead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 0L10 5L0 10z"></path>
+                  </marker>
+                </defs>
+                <path d="M500 62V35H250V3" marker-end="url(#codex-arrowhead)"></path>
+                <path d="M500 62V35H750V3" marker-end="url(#codex-arrowhead)"></path>
+              </svg>
+            </div>
+            <article class="panel codex-card">
+              <div class="codex-card-copy">
+                <div class="eyebrow">SHARED CONTENT SOURCE</div>
+                <h3>Codex</h3>
+                <p>One Obsidian vault and GitHub repository that Compaulo and Novum both rely on.</p>
+              </div>
+              <div class="codex-card-actions">
+                <nav class="codex-targets" aria-label="Codex feeds these projects">
+                  <a href="#project-compaulo"><span aria-hidden="true">↖</span> COMPAULO</a>
+                  <a href="#project-novum"><span aria-hidden="true">↗</span> NOVUM</a>
+                </nav>
+                <a class="button-quiet" href="https://github.com/Madison-Davis/MajorProject-Codex" target="_blank" rel="noopener noreferrer">OPEN GITHUB <span>↗</span></a>
+              </div>
+            </article>
+            <section class="panel codex-secrets" aria-labelledby="codex-secrets-title">
+              <h4 id="codex-secrets-title">Secrets &amp; variables</h4>
+              <p class="project-note">Create GitHub personal access tokens in GitHub Settings → Developer settings → Personal access tokens, then add them under the Codex repository's Settings → Secrets and variables → Actions. Each token needs permission to dispatch an update event to its target project.</p>
+              <ul>
+                <li><code>COMPAULO_TOKEN</code> — Dispatch credential for the Compaulo update workflow.</li>
+                <li><code>NOVUM_TOKEN</code> — Dispatch credential for the Novum update workflow.</li>
+              </ul>
+            </section>
+
             <div class="view-bottom"><span class="bottom-orbit">◌</span><span>Make room for what matters.</span><span class="bottom-right">A QUIETER KIND OF PRODUCTIVITY</span></div>
           </div>
         </section>

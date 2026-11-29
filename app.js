@@ -5,6 +5,15 @@ const MAP_REGIONS = {
   sarasota: { label: "Sarasota, FL", center: [27.3364, -82.5307], zoom: 12 },
   "bay-area": { label: "San Francisco Bay Area", center: [37.76, -122.34], zoom: 9.5 },
 };
+const dailyVerses = [
+  { text: "This is the day which the LORD hath made; we will rejoice and be glad in it.", reference: "Psalm 118:24 · KJV" },
+  { text: "Trust in the LORD with all thine heart; and lean not unto thine own understanding.", reference: "Proverbs 3:5 · KJV" },
+  { text: "Fear thou not; for I am with thee: be not dismayed; for I am thy God.", reference: "Isaiah 41:10 · KJV" },
+  { text: "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.", reference: "Philippians 4:6 · KJV" },
+  { text: "The LORD is my shepherd; I shall not want.", reference: "Psalm 23:1 · KJV" },
+  { text: "Rejoicing in hope; patient in tribulation; continuing instant in prayer.", reference: "Romans 12:12 · KJV" },
+  { text: "Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself.", reference: "Matthew 6:34 · KJV" },
+];
 const seedEvents = [
   { id: "seed-1", title: "A slow morning at Project Coffee", category: "restaurant", date: "2026-08-16", region: "sarasota", lat: 27.3364, lng: -82.5307, location: "Downtown Sarasota", description: "Coffee, a window seat, and nowhere to be in a hurry. A little reminder to leave some breathing room in the weekend.", images: [], links: [], seed: true },
   { id: "seed-8", title: "A late-summer gallery afternoon", category: "event", date: "2026-08-29", region: "sarasota", lat: 27.3425, lng: -82.5483, location: "Towles Court, Sarasota", description: "A sample city memory to show how event pins appear in the August starting view. Replace this starter entry with one of your own.", images: [], links: [], seed: true },
@@ -222,12 +231,16 @@ function dateParts(dateString) {
 function updateClock() {
   const now = new Date();
   const hour = now.getHours();
+  const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  const verse = dailyVerses[dayNumber % dailyVerses.length];
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   $("#greeting").textContent = greeting;
   $("#today-label").textContent = now.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
   $("#date-day").textContent = now.toLocaleDateString(undefined, { weekday: "long" });
   $("#date-full").textContent = now.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
   $("#weekday-label").textContent = now.toLocaleDateString(undefined, { weekday: "long" }).toUpperCase();
+  $("#daily-verse").textContent = `“${verse.text}”`;
+  $("#daily-verse-reference").textContent = verse.reference;
 }
 
 function switchView(viewName) {
@@ -824,43 +837,10 @@ function initEvents() {
 $$(".nav-item").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
 $$(".fitness-tab").forEach((button) => button.addEventListener("click", () => { fitnessView = button.dataset.fitness; renderFitness(); }));
 updateClock();
+setInterval(updateClock, 60_000);
 renderFitness();
 initEvents();
 renderEvents();
-
-// Read only the yearly goal lists through the local Obsidian bridge.
-let obsidianRequestPending = false;
-async function refreshObsidianGoals() {
-  if (obsidianRequestPending || document.hidden) return;
-  obsidianRequestPending = true;
-  const status = $('#obsidian-status');
-  try {
-    const response = await fetch('/api/obsidian/goals', { cache: 'no-store', signal: AbortSignal.timeout(4000) });
-    if (!response.ok) throw new Error('Obsidian bridge unavailable');
-    const data = await response.json();
-    if (!Array.isArray(data.sections)) throw new Error('Invalid goals response');
-    const sections = [...data.sections].sort((a, b) => b.year - a.year);
-    const section = sections.find((item) => item.year === new Date().getFullYear()) || sections[0];
-    const goals = section?.goals || [];
-    const done = goals.filter((goal) => goal.done).length;
-    $('#obsidian-year').textContent = section ? `YOUR ${section.year} INTENTIONS` : 'YOUR INTENTIONS';
-    $('#obsidian-count').innerHTML = `${done} <small>done</small>`;
-    $('#obsidian-goals').innerHTML = goals.length ? goals.map((goal) => `<div class="goal-row"><span class="check-mark">${goal.done ? '✓' : '○'}</span><span>${escapeHtml(goal.text)}</span><span class="goal-state">${goal.done ? 'DONE' : 'TO DO'}</span></div>`).join('') : '<p>No yearly goals found in your note.</p>';
-    $('#obsidian-summary').textContent = section ? `${done} of ${goals.length} goals complete for ${section.year}. Edits in Obsidian appear here automatically.` : 'Add a year heading such as “2026 Goals” followed by a goal list in your note.';
-    const link = `obsidian://open?vault=${encodeURIComponent(data.vault)}&file=${encodeURIComponent(data.source)}`;
-    $$('.note-card a, .goals-foot a').forEach((anchor) => { anchor.href = link; });
-    status.textContent = 'CONNECTED · REFRESHES EVERY 5S';
-    status.title = `Note updated ${new Date(data.modified * 1000).toLocaleString()}`;
-  } catch {
-    status.textContent = 'OFFLINE · LOCAL SERVER REQUIRED';
-    $('#obsidian-summary').textContent = 'Obsidian is disconnected. Run python3 server.py in the Renovo folder and open http://127.0.0.1:8000. Any goals still displayed are from the last successful refresh.';
-  } finally {
-    obsidianRequestPending = false;
-  }
-}
-refreshObsidianGoals();
-setInterval(refreshObsidianGoals, 5000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshObsidianGoals(); });
 
 let voyageReady = loadVoyagePlaces();
 $('#voyage-login').addEventListener('submit', async (event) => {
