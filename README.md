@@ -17,6 +17,18 @@ The default Obsidian vault is the sibling Git checkout at `../codex`; pass
 `--vault "/path/to/vault"` to use another vault directory.
 Workout entries remain in browser local storage.
 
+## How updates get published
+
+Update content in the iCloud Obsidian codex vault. Compaulo picks up notes with
+the `compaulo-codex: true` property.
+
+Obsidian's iCloud path,
+`~/Library/Mobile Documents/iCloud~md~obsidian/Documents/codex`, is the Git
+checkout for `Madison-Davis/MajorProject-Codex`. Commit and push from that
+checkout to `main`.
+
+This triggers the Compaulo build and deployment.
+
 In Renew → Fitness Studio → Insights, import a FitNotes `.fnw` backup to view
 completed-set distribution by muscle group, average sets per week, exercise
 load trends, weekly sets by muscle group, and weekly workout frequency. Importing
