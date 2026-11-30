@@ -70,8 +70,10 @@
                     <li>Update content in the iCloud Obsidian <code>codex</code> vault.
                       <ul><li>Compaulo builds all .md notes from <code>Learn - Career</code></li></ul>
                     </li>
-                    <li>Obsidian's iCloud path <code>~/Library/Mobile Documents/iCloud~md~obsidian/Documents/codex</code> is symlinked to the Git checkout. Commit and push from the iCloud checkout.</li>
-                    <li>This triggers the Compaulo build.</li>
+                    <li>Obsidian's iCloud path <code>~/Library/Mobile Documents/iCloud~md~obsidian/Documents/codex</code> is the remote GitHub's local checkout.
+                    <ul><li>This local repo is sym-linked to your Desktop, if you ever wanted to view it from Desktop and not iCloud.</li></ul>  
+                    </li>
+                    <li>Commit and push from the iCloud checkout. This triggers the Compaulo build.</li>
                   </ol>
                 </div>
                 <div class="project-secrets">
@@ -94,10 +96,13 @@
                   <h4>How updates get published</h4>
                   <ol>
                     <li>Update content in the iCloud Obsidian <code>codex</code> vault.
-                      <ul><li>Novum builds all .md notes from <code>Learn - Christian</code></li></ul>
+                      <ul><li>Novum builds all .md notes from <code>Learn - Christian</code> (specifically, <code>Christian - Novum</code> sub-folder).</li></ul>
                     </li>
-                    <li>Obsidian's iCloud path <code>~/Library/Mobile Documents/iCloud~md~obsidian/Documents/codex</code> is symlinked to the Git checkout. Commit and push from the iCloud checkout.</li>
-                    <li>This triggers the Novum build.</li>
+                    <li>Obsidian's iCloud path <code>~/Library/Mobile Documents/iCloud~md~obsidian/Documents/codex</code> is the remote GitHub's local checkout. 
+                      <ul><li>This local repo is sym-linked to your Desktop, if you ever wanted to view it from Desktop and not iCloud.</li></ul>
+                    </li>
+                    
+                    <li>Commit and push from the iCloud checkout. This triggers the Novum build.</li>
                   </ol>
                 </div>
                 <div class="project-secrets">
